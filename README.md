@@ -1,59 +1,119 @@
-# SoftwareAyuntamiento
+# API_ayuntamiento- Frontend 
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.3.3.
+Aplicación frontend desarrollada con Angular para la gestión de proveedores del Ayuntamiento.
+Permite listar, crear, actualizar y eliminar proveedores consumiendo la API REST del backend.
 
-## Development server
+---
 
-To start a local development server, run:
+## Tecnologías utilizadas
 
-```bash
-ng serve
-```
+- Angular 
+- TypeScript  
+- RxJS    
+- Angular Router  
+- Angular Forms (Reactive Forms) 
+- Bootstrap/CSS  
+- HTTPClientModule   
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Estructura del proyecto
 
-## Code scaffolding
+    Software_Ayuntamiento/
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+        src/
+            app/
+                components/
+                    proveedores-create/
 
-```bash
-ng generate component component-name
-```
+                    proveedores-edit/
+                    
+                    proveedores-table/
+                
+                models/
+                    proveedor.model.ts
+                
+                services/
+                    proveedores.ts
+                
+                app.config.ts
+                
+                app.css
+                
+                app.html
+                
+                app.routes.ts
+                
+                app.ts
+            
+            index.html
+            
+            main.ts
+            
+            styles.css
+        
+        .gitignore
+        
+        angular.json    
+        
+        package.json
+        
+        README.md
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+---
 
-```bash
-ng generate --help
-```
+## Instalación
 
-## Building
+    git clone <url-del-repositorio>
+    cd Software_Ayuntamiento
+    npm install
 
-To build the project run:
+## Ejecución
 
-```bash
-ng build
-```
+    Modo desarrollo:
+        ng serve
+    Aplicación disponible en:
+        http://localhost:4200
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+---
 
-## Running unit tests
+## Conexión con el backend
 
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+    La URL del backend se define directamente en el servicio Angular:
 
-```bash
-ng test
-```
+        @Injectable({
+            providedIn: 'root'
+        })
+        export class ProveedoresService {
+            private apiUrl = 'http://localhost:4000/proveedores';
 
-## Running end-to-end tests
+        constructor(private http: HttpClient) {}
+        }
 
-For end-to-end (e2e) testing, run:
 
-```bash
-ng e2e
-```
+---
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+## Funcionalidades principales
 
-## Additional Resources
+    -Listar proveedores
+        componente:proveedores-table
+        consume:
+        GET http://localhost:4000/proveedores 
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+    -Crear proveedor
+        componente:proveedor-create
+        consume:
+        POST http://localhost:4000/proveedores
+
+    -Editar proveedor
+        componente:proveedor-edit
+        consume:
+        PUT http://localhost:4000/proveedores
+    
+    -Eliminar proveedor
+        Desde la tabla
+        consume:
+        DELETE http://localhost:4000/proveedores
+
+
+## Licencia
+
+Proyecto académico/demostrativo.
